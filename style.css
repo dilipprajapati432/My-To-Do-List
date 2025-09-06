@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: #ffffffcc;
+    padding: 2rem 3rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 500px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+/* Input Container */
+.input-container {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+#task-input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    outline: none;
+}
+
+/* Date Picker */
+.date-picker {
+    position: relative;
+    flex-shrink: 0;
+    width: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Hide default input */
+#task-date {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    cursor: pointer;
+}
+
+/* Calendar icon */
+.calendar-icon {
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: #4facfe;
+    transition: all 0.3s ease;
+}
+
+.calendar-icon:hover {
+    color: #00f2fe;
+}
+
+/* Add button */
+#add-task-btn {
+    flex-shrink: 0;
+    background: #4facfe;
+    color: white;
+    border: none;
+    padding: 0 1rem;
+    font-size: 1.5rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#add-task-btn:hover {
+    background: #00f2fe;
+}
+
+/* Task List */
+#task-list {
+    list-style: none;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 1.5rem;
+}
+
+#task-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f1f1f1;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    margin-bottom: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+#task-list li:hover {
+    background: #e0f0ff;
+}
+
+/* Checkbox style*/
+.task-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: #4caf50;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.task-text {
+    flex: 1;
+    margin-left: 0.5rem;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.days-left {
+    margin-left: 0.5rem;
+    font-weight: 600;
+}
+
+/* buttons */
+button.edit-btn,
+button.delete-btn,
+button.save-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    margin-left: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+button.edit-btn:hover {
+    color: #4facfe;
+}
+
+button.delete-btn:hover {
+    color: red;
+}
+
+button.save-btn:hover {
+    color: green;
+}
+
+
+#footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#pending-tasks {
+    font-weight: 500;
+    color: #333;
+}
+
+#clear-all-btn {
+    background: #ff4c4c;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#clear-all-btn:hover {
+    background: #ff0000;
+}
+
+/* Scrollbar styling */
+#task-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+#task-list::-webkit-scrollbar-thumb {
+    background: #4facfe;
+    border-radius: 10px;
+}
+
+#task-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1.5rem 1.5rem;
+        width: 95%;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+  .input-container {
+        flex-wrap: wrap; 
+    }
+
+      #task-input {
+        flex: 1 1 auto; 
+    }
+
+    #add-task-btn {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+    .date-picker {
+        flex-shrink: 0;
+        width: auto;
+    }
+
+
+   #task-list li {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.3rem;
+        flex-wrap: wrap; 
+    }
+
+    .task-text {
+        flex: 1 1 auto; 
+        margin-left: 0.5rem;
+    }
+    .days-left, button.edit-btn, button.delete-btn {
+        flex-shrink: 0; 
+        margin-left: 0.3rem;
+        margin-top: 0; 
+    }
+}
+
+    #footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    #clear-all-btn {
+        width: 100%;
+    }
